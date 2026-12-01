@@ -1,0 +1,41 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+    
+        {
+            "name": "CM4",
+            "cwd": "${workspaceFolder}",
+            "executable": "./build/main_CM4.elf",
+            "request": "launch",
+            "type": "mcu",
+            //"runToEntryPoint": "main",
+            "servertype": "stlink",
+            //"showDevDebugOutput": "raw", 
+            //"showDevDebugOutput": "both",            
+            "svdFile": ".vscode/STM32H7x7_CM4.svd",
+            "preLaunchTask": "MCU: Build",
+            "device": "STM32H747",
+            "v1": false,
+
+            //"serverArgs": [ "--apid", "3" ]
+            "accessPort" : "3"    
+        },
+        {
+            "name": "CM7",
+            "cwd": "${workspaceFolder}",
+            "executable": "./build/main_CM7.elf",
+            "request": "launch",
+            "type": "mcu",
+            //"runToEntryPoint": "main",
+            "servertype": "stlink",
+            //"showDevDebugOutput": "raw", 
+            //"showDevDebugOutput": "both",            
+            "svdFile": ".vscode/STM32H7x7_CM7.svd",
+            "preLaunchTask": "MCU: Build",
+            "device": "STM32H747",
+            "v1": false,
+            //"serverArgs": [ "-apid", "0" ] 
+            "accessPort" : "0"  
+        }
+    ]
+}

@@ -1,0 +1,5 @@
+*.o
+*.d
+*.lst
+*.map
+# les .elf (build/main_CM4.elf, build/main_CM7.elf) sont gardés : ce sont les exécutables

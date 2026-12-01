@@ -1,0 +1,95 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "MCU: Run",
+            "type": "process",
+            "command": "C:/Program Files/STMicroelectronics/STM32Cube/STM32CubeProgrammer/bin/STM32_Programmer_CLI.exe",
+            "args": [
+                "-c port=SWD ap=0 reset=HWrst",
+                "-w",
+                " ./build/main_CM4.elf",             
+                "-w",
+                " ./build/main_CM7.elf",  
+                "-s 0x08100000",
+                "-s 0x08000000"                               
+            ],
+            "presentation": {
+                "focus": false
+            },
+            "problemMatcher": [],
+            "dependsOn":["MCU: Build"]
+        },
+        {
+            "label": "MCU: HardRst",
+            "type": "process",
+            "command": "C:/Program Files/STMicroelectronics/STM32Cube/STM32CubeProgrammer/bin/STM32_Programmer_CLI.exe",
+            "args": [
+                "-c port=SWD ap=0 reset=HWrst",
+                "-e all",
+                "-r32 0x08000000 0x100",    
+                "-r32 0x08100000 0x100",    
+                "-hardRst"
+            ],
+            "presentation": {
+                "focus": false
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "MCU: Build",
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "type": "shell",
+            "command": "mingw32-make",
+            "args": [
+                "-j4",
+                "-f",
+                "Makefile",
+                "all"
+            ],
+            "problemMatcher": {
+                "owner": "mcu",
+                "pattern": {
+                    "regexp": "^(.*):(\\d+):(\\d+):\\s+(warning|error):\\s+(.*)$",
+                    "file": 1,
+                    "line": 2,
+                    "column": 3,
+                    "severity": 4,
+                    "message": 5
+                }
+            },
+            "presentation": {
+                "focus": true
+            }
+        },
+        {
+            "label": "MCU: Clean",
+            "type": "shell",
+            "command": "mingw32-make",
+            "args": [
+                "-f",
+                "./Makefile",
+                "clean"
+            ],
+            "problemMatcher": [],
+            "presentation": {
+                "focus": false
+            }
+        },
+        {
+            "label": "MCU: Open CubeMX project",
+            "type": "shell",
+            "command": "start",
+            "args": [
+                "testH1.ioc"
+            ],
+            "presentation": {
+                "focus": false
+            },
+            "problemMatcher": []
+        }
+    ]
+}

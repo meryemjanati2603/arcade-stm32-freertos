@@ -1,0 +1,14 @@
+jeux_freertos : arcade (Pong, SpaceInvaders, FlappyBird) sur STM32H747I-DISCO avec FreeRTOS
+
+Ce qui change par rapport au dossier "jeux" :
+1. Common/Inc/FreeRTOSConfig.h : configTOTAL_HEAP_SIZE passe de 2 Ko a 32 Ko (le tas de FreeRTOS).
+2. arcade_app.cpp : le reglage ARCADE_MODE choisit l'organisation du jeu.
+     0 = boucle unique dans main (sans FreeRTOS)
+     1 = une seule tache FreeRTOS
+     2 = trois taches FreeRTOS : InputTask, GameTask, DisplayTask
+         + une file de messages (entrees vers jeu) + un mutex (protege l'etat du jeu)   <- reglage actuel
+Les classes du jeu (Game, Pong, SpaceInvaders, FlappyBird, Arcade, IDisplay) ne changent pas.
+
+Compiler : Ctrl+Maj+B dans VS Code. Flasher : tache de flash (STM32_Programmer_CLI).
+LED : verte = demarrage, orange = ecran OK, rouge = erreur (ecran ou creation FreeRTOS), bleue = clignote si ca tourne.
+Le dossier build est vide : la premiere compilation est complete, elle prend un peu plus de temps.
